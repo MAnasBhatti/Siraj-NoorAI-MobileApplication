@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-950: #050b18;
+  --color-midnight-900: #0a1128;
+  --color-lantern-500: #f59e0b;
+  --color-lantern-600: #d97706;
+  --color-parchment-glass: rgba(255, 255, 255, 0.08);
+  --color-starlight: #f1f5f9;
+
+  /* ── Phase 5 brand palette: deep emerald ("palm") + warm gold + cream ── */
+  --color-palm-50: #eefaf3;
+  --color-palm-100: #d7f2e2;
+  --color-palm-200: #b2e4c9;
+  --color-palm-300: #7fd0a8;
+  --color-palm-400: #45b483;
+  --color-palm-500: #239668;
+  --color-palm-600: #147552;
+  --color-palm-700: #105c43;
+  --color-palm-800: #0e4a37;
+  --color-palm-900: #0b3d2e;
+  --color-palm-950: #052219;
+
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #fdf6e3;
+  --color-cream-200: #f7ead0;
+  --color-cream-300: #efdcb2;
+
+  --color-night-800: #0a2e23;
+  --color-night-900: #06231a;
+  --color-night-950: #04170f;
+
+  /* Soft layered shadows (Phase 5) */
+  --shadow-soft: 0 10px 30px -12px rgb(6 60 40 / 0.18);
+  --shadow-lift: 0 22px 44px -16px rgb(6 60 40 / 0.30);
+  --shadow-gold-glow: 0 10px 26px -8px rgb(245 158 11 / 0.55);
+  --shadow-palm-glow: 0 10px 26px -8px rgb(20 117 82 / 0.55);
+
+  --font-display: "Fredoka", "Outfit", ui-rounded, system-ui, sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-admin: "Plus Jakarta Sans", sans-serif;
+  --font-nastaliq: "Jameel Noori Nastaleeq Kasheeda", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
+  --font-urdu: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
+  --font-quran: "Amiri Quran", serif;
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+
+  /* Admin Portal Custom Theme Colors */
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-surface-hover: var(--admin-surface-hover);
+  --color-admin-border: var(--admin-border);
+  --color-admin-text-primary: var(--admin-text-primary);
+  --color-admin-text-secondary: var(--admin-text-secondary);
+  --color-admin-accent: var(--admin-accent);
+  --color-admin-accent-bg: var(--admin-accent-bg);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@custom-variant dark (&:is(.dark *));
+
+html {
+    font-size: 90%; /* Scales down the entire app by 10% since Tailwind relies entirely on rem units */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-cream-100); /* Phase 5: soft cream */
+    color: var(--color-palm-950);
+    font-family: var(--font-body);
+    /* Soft ambient background for light mode: emerald + gold tints on cream */
+    background-image: radial-gradient(circle at 15% 50%, rgba(20, 117, 82, 0.07), transparent 50%),
+                      radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.09), transparent 50%);
+    background-attachment: fixed;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+    background-color: var(--color-night-950); /* Phase 5: deep emerald night */
+    color: var(--color-starlight);
+    /* Soft ambient background for dark mode: emerald depths + a warm gold glow */
+    background-image: radial-gradient(circle at 15% 50%, rgba(20, 117, 82, 0.16), transparent 55%),
+                      radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.07), transparent 50%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11,61,46,0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20,117,82,0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20,117,82,0.55);
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Glassmorphism utility classes — Phase 5: dual-theme.
+   Light: frosted white on cream, emerald-tinted border, soft shadow.
+   Dark:  the original deep-glass look, retinted to emerald night. */
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgb(11 61 46 / 0.10);
+    box-shadow: var(--shadow-soft);
+    transform: translateZ(0);
+    isolation: isolate;
+  }
+  .dark .glass-panel {
+    background: rgb(255 255 255 / 0.05);
+    border-color: rgb(127 208 168 / 0.14);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.55);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(11 61 46 / 0.10);
+    box-shadow: var(--shadow-soft);
+    transform: translateZ(0);
+    isolation: isolate;
+  }
+  .dark .glass-card {
+    background: rgb(255 255 255 / 0.10);
+    border-color: rgb(127 208 168 / 0.14);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+  }
+
+  /* Solid content card (Phase 5) — white on cream / emerald-night surface in dark */
+  .card-surface {
+    background: #ffffff;
+    border: 1px solid rgb(11 61 46 / 0.10);
+    box-shadow: var(--shadow-soft);
+  }
+  .dark .card-surface {
+    background: var(--color-night-900);
+    border-color: rgb(255 255 255 / 0.08);
+    box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.6);
+  }
+
+  /* Subtle Islamic geometric pattern (8-point star lattice, inline SVG, no images) */
+  .pattern-islamic {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23147552' stroke-opacity='0.10'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .pattern-islamic-gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fcd34d' stroke-opacity='0.16'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .pattern-islamic-white {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.13'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Micro-interactions (Phase 5) */
+  .btn-press {
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-press:hover { transform: scale(1.04); }
+  .btn-press:active { transform: scale(0.95); }
+  .card-pop {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+  .card-pop:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+  .card-pop:active { transform: scale(0.98); }
+
+  /* Brand gradient text: emerald → gold (light) / gold glow (dark) */
+  .text-gradient-brand {
+    background-image: linear-gradient(92deg, var(--color-palm-700), var(--color-palm-500) 45%, var(--color-gold-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-gradient-brand {
+    background-image: linear-gradient(92deg, var(--color-gold-200), var(--color-gold-400) 55%, var(--color-gold-600));
+  }
+
+  /* Segmented pill control (Phase 5 — Surah tools; reused by Phase 6 modes) */
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid rgb(11 61 46 / 0.12);
+    box-shadow: var(--shadow-soft);
+  }
+  .dark .segmented {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.10);
+    box-shadow: none;
+  }
+  .segmented-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+  }
+  .dark .segmented-btn { color: #cbd5e1; }
+  .segmented-btn:hover { color: var(--color-palm-700); }
+  .dark .segmented-btn:hover { color: #ffffff; }
+  .segmented-btn:active { transform: scale(0.96); }
+  .segmented-btn-active {
+    background: linear-gradient(120deg, var(--color-palm-600), var(--color-palm-500));
+    color: #ffffff !important;
+    box-shadow: var(--shadow-palm-glow);
+  }
+  .segmented-btn-active-gold {
+    background: linear-gradient(120deg, var(--color-gold-500), var(--color-gold-400));
+    color: var(--color-palm-950) !important;
+    box-shadow: var(--shadow-gold-glow);
+  }
+
+  /* Custom Animations for Landing Page */
+  .animate-in {
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .slide-in-from-bottom-4 { animation-name: fade-in-up-4; }
+  .slide-in-from-bottom-6 { animation-name: fade-in-up-6; }
+  .slide-in-from-bottom-8 { animation-name: fade-in-up-8; }
+  .slide-in-from-bottom-12 { animation-name: fade-in-up-12; }
+  .slide-in-from-top-4 { animation-name: fade-in-down-4; }
+  .zoom-in-95 { animation-name: zoom-in-95; }
+  .fade-in { animation-name: just-fade-in; }
+  
+  .delay-100 { animation-delay: 100ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+  .delay-\[1000ms\] { animation-delay: 1000ms; }
+  .delay-\[1200ms\] { animation-delay: 1200ms; }
+  .delay-\[1400ms\] { animation-delay: 1400ms; }
+  .delay-\[1600ms\] { animation-delay: 1600ms; }
+  .delay-\[1800ms\] { animation-delay: 1800ms; }
+  
+  .duration-500 { animation-duration: 500ms; }
+  .duration-700 { animation-duration: 700ms; }
+  .duration-1000 { animation-duration: 1000ms; }
+}
+
+@keyframes fade-in-up-4 { 0% { opacity: 0; transform: translateY(1rem); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in-up-6 { 0% { opacity: 0; transform: translateY(1.5rem); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in-up-8 { 0% { opacity: 0; transform: translateY(2rem); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in-up-12 { 0% { opacity: 0; transform: translateY(3rem); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in-down-4 { 0% { opacity: 0; transform: translateY(-1rem); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes zoom-in-95 { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes just-fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Tajweed Colors */
+.tajweed { font-family: inherit; }
+.tajweed.ghunnah { color: #22c55e; } /* Green */
+.tajweed.ikhafa { color: #3b82f6; } /* Blue */
+.tajweed.idgham_wo_ghunnah { color: #94a3b8; } /* Gray */
+.tajweed.idgham_ghunnah { color: #10b981; } /* Emerald */
+.tajweed.iqlab { color: #06b6d4; } /* Cyan */
+.tajweed.qalaqah { color: #f59e0b; } /* Orange */
+.tajweed.madd_2, .tajweed.madd_246, .tajweed.madd_4, .tajweed.madd_45, .tajweed.madd_6, .tajweed.madd { color: #ef4444; } /* Red */
+.tajweed.lam_shamsiyyah, .tajweed.hamzat_wasl { color: #64748b; } /* Slate for silent letters */
+.tajweed.izhar { color: #a78bfa; } /* Violet — Phase 4 client-side colouriser (utils/tajweedColors.js) */
+
+/* Quran Stopping Rules (Waqf) Symbols */
+.waqf-symbol {
+  font-family: inherit;
+  font-size: 0.9em;
+  margin: 0 0.15em;
+  padding: 0 3px;
+  border-radius: 4px;
+  cursor: help;
+  display: inline-block;
+  vertical-align: super;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.waqf-symbol:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.2);
+}
+
+.waqf-symbol.waqf-lazim { color: #f43f5e; font-weight: bold; } /* Compulsory - Rose/Red */
+.waqf-symbol.waqf-jaaiz { color: #3b82f6; } /* Permissible - Blue */
+.waqf-symbol.waqf-laa { color: #dc2626; font-weight: bold; } /* No Stop - Deep Red */
+.waqf-symbol.waqf-wasl { color: #10b981; } /* Wasl/Continuation Preferred - Emerald */
+.waqf-symbol.waqf-qif { color: #f59e0b; } /* Stop Preferred - Amber */
+.waqf-symbol.waqf-muanaqah { color: #a855f7; } /* Embracing stop - Purple */
+.waqf-symbol.waqf-saktah { color: #eab308; } /* Saktah/Silence - Yellow */
+
+/* Admin Portal Theme Variables (Premium Modern Aesthetic) */
+.admin-portal {
+  font-family: var(--font-admin);
+  --admin-bg: #f8fafc; /* Lighter, cleaner background */
+  --admin-surface: #ffffff; /* Pure white cards */
+  --admin-surface-hover: #f1f5f9;
+  --admin-border: #e2e8f0;
+  --admin-text-primary: #0f172a;
+  --admin-text-secondary: #475569; /* Slightly darker for better readability */
+  --admin-accent: #2563eb; /* A premium royal/trust blue instead of purple/indigo */
+  --admin-accent-bg: #eff6ff;
+}
+
+.admin-portal.admin-dark {
+  --admin-bg: #020617;
+  --admin-surface: #0f172a;
+  --admin-surface-hover: #1e293b;
+  --admin-border: rgba(255, 255, 255, 0.05);
+  --admin-text-primary: #f8fafc;
+  --admin-text-secondary: #94a3b8;
+  --admin-accent: #818cf8;
+  --admin-accent-bg: rgba(99, 102, 241, 0.15);
+}
