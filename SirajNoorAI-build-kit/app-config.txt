@@ -1,0 +1,6 @@
+# Public settings baked into the Android app. Only public values belong here.
+# Never put GROQ, OpenAI or SUPABASE_SERVICE_ROLE keys in this file.
+VITE_API_BASE_URL=https://siraj-noorai-api-anas.onrender.com
+VITE_API_URL=https://siraj-noorai-api-anas.onrender.com
+VITE_SUPABASE_URL=https://eywdqcydilejewihljla.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_L5PlWkoPmx8pSJE6QKTDRg_xX4Ob85d
