@@ -1,0 +1,92 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack uploaded project zip and apply fixes
+        run: bash SirajNoorAI-build-kit/scripts/prepare-source.sh
+
+      - name: Save unpacked source to the repo
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack project zip and apply deployment fixes"
+            git push
+          fi
+
+      - name: Check that the app source is present
+        id: check
+        run: |
+          if [ -f client/package.json ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No app source yet. Upload the project zip to this repo (Add file > Upload files)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ok == 'true'
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.ok == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+        if: steps.check.outputs.ok == 'true'
+
+      - name: Build the web app
+        if: steps.check.outputs.ok == 'true'
+        working-directory: client
+        run: |
+          cp ../SirajNoorAI-build-kit/app-config.txt .env.production.local
+          npm install --no-audit --no-fund
+          npx vite build
+
+      - name: Create the Android project
+        if: steps.check.outputs.ok == 'true'
+        working-directory: client
+        run: |
+          rm -rf android
+          npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />#' "$M"
+          grep uses-permission "$M"
+
+      - name: Build the APK
+        if: steps.check.outputs.ok == 'true'
+        working-directory: client/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/SirajNoorAI.apk"
+
+      - name: Publish the APK as a release
+        if: steps.check.outputs.ok == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Siraj NoorAI APK build ${{ github.run_number }}
+          body: Download SirajNoorAI.apk below and open it on your Android phone.
+          files: SirajNoorAI.apk
+          make_latest: true
