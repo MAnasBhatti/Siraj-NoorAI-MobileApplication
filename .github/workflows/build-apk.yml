@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Unpack uploaded project zip and apply fixes
         run: bash SirajNoorAI-build-kit/scripts/prepare-source.sh
@@ -41,19 +41,16 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.check.outputs.ok == 'true'
         with:
           node-version: 24
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         if: steps.check.outputs.ok == 'true'
         with:
           distribution: temurin
           java-version: 21
-
-      - uses: android-actions/setup-android@v3
-        if: steps.check.outputs.ok == 'true'
 
       - name: Build the web app
         if: steps.check.outputs.ok == 'true'
